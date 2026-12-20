@@ -15,8 +15,11 @@ const storageKey = "tasks";
 function loadTasks() {
 	const savedTasks = localStorage.getItem(storageKey);
 
-	if (savedTasks)
-		return JSON.parse(savedTasks);
+	if (savedTasks) {
+		const parsedTasks = JSON.parse(savedTasks);
+		if (parsedTasks.length > 0)
+			return parsedTasks;
+	}
 
 	return items;
 }
